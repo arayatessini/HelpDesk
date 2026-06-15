@@ -1,0 +1,71 @@
+
+# 1. Globales/System
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+
+# 2. Backend
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Archivos de publicación y secretos locales
+publish/
+**/appsettings.Development.json
+**/appsettings.Local.json
+.copilotindices/
+copilotindices/
+
+# 3. Frontend
+**/node_modules/
+**/.angular/
+/dist
+/tmp
+/out-tsc
+/bazel-out
+.env
+.env.local
+npm-debug.log*
+yarn-error.log
+**/.vscode/
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/*
+# Miscellaneous
+/.angular/cache
+.sass-cache/
+/connect.lock
+/coverage
+/libpeerconnection.log
+testem.log
+/typings
+__screenshots__/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# 4. Bdd
+*.mdf
+*.ldf
+*.ndf
+*.bak
+*.trn
+*.sqlsuo
+*.userqueries

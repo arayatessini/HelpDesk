@@ -1,0 +1,92 @@
+<div class="container mt-4">
+  <a routerLink="/" class="btn btn-link px-0 mb-3">
+    Volver al listado
+  </a>
+
+  @if (isLoading) {
+    <div class="alert alert-info">
+      Cargando detalle del ticket...
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!isLoading && ticket) {
+    <div class="card mb-4">
+      <div class="card-body">
+        <h2 class="card-title">{{ ticket.title }}</h2>
+
+        <p class="text-muted mb-2">
+          Creado por {{ ticket.createdBy }} el
+          {{ ticket.createdAt | date:'dd/MM/yyyy HH:mm' }}
+        </p>
+
+        <p>{{ ticket.description }}</p>
+
+        <div class="d-flex flex-wrap gap-2 mb-3">
+          <span class="badge" [ngClass]="getPriorityBadgeClass(ticket.priority)">
+            Prioridad: {{ getPriorityLabel(ticket.priority) }}
+          </span>
+
+          <span class="badge" [ngClass]="getStatusBadgeClass(ticket.status)">
+            Estado: {{ getStatusLabel(ticket.status) }}
+          </span>
+        </div>
+
+        @if (ticket.status < 4) {
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary mb-3"
+            [disabled]="isUpdatingStatus"
+            (click)="changeStatus()">
+
+            {{ isUpdatingStatus ? 'Actualizando...' : 'Avanzar estado' }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <h4>Agregar comentario</h4>
+
+    <form [formGroup]="commentForm" (ngSubmit)="addComment()" class="mb-4">
+        <div class="mb-3">
+            <label for="commentText" class="form-label">Comentario</label>
+            <textarea class="form-control" rows="3" formControlName="text"></textarea>
+
+            @if (commentForm.controls.text.touched && commentForm.controls.text.invalid) 
+            {
+                <div class="text-danger small mt-1">
+                    El comentario debe tener entre 2 y 1000 caracteres.
+                </div>
+            }
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="isSavingComment">
+            {{ isSavingComment ? 'Guardando...' : 'Agregar comentario' }}
+        </button>
+    </form>
+
+    <h4>Comentarios</h4>
+
+    @if (comments.length === 0) {
+      <div class="alert alert-warning">
+        Este ticket aún no tiene comentarios.
+      </div>
+    }
+
+    @for (comment of comments; track comment.id) {
+      <div class="card mb-2">
+        <div class="card-body">
+          <p class="mb-1">{{ comment.text }}</p>
+          <small class="text-muted">
+            {{ comment.createdBy }} - {{ comment.createdAt | date:'dd/MM/yyyy HH:mm' }}
+          </small>
+        </div>
+      </div>
+    }
+  }
+</div>

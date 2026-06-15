@@ -1,0 +1,63 @@
+<div class="container mt-4">
+  <a routerLink="/" class="btn btn-link px-0 mb-3">
+    Volver al listado
+  </a>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="card-title mb-3">Nuevo Ticket</h2>
+
+      @if (errorMessage) {
+        <div class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <div class="mb-3">
+          <label for="title" class="form-label">Título</label>
+          <input id="title" type="text" class="form-control" formControlName="title">
+
+          @if (form.controls.title.touched && form.controls.title.invalid) {
+            <div class="text-danger small mt-1">
+              El título es obligatorio y debe tener entre 5 y 120 caracteres.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Descripción</label>
+          <textarea id="description" class="form-control" rows="4" formControlName="description"></textarea>
+
+          @if (form.controls.description.touched && form.controls.description.invalid) {
+            <div class="text-danger small mt-1">
+              La descripción es obligatoria y debe tener entre 10 y 2000 caracteres.
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label for="priority" class="form-label">Prioridad</label>
+          <select id="priority" class="form-select" formControlName="priority">
+
+            @for (priority of priorities; track priority.value) {
+              <option [ngValue]="priority.value">
+                {{ priority.label }}
+              </option>
+            }
+          </select>
+        </div>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-4">
+          <button type="submit" class="btn btn-primary" [disabled]="isSaving || form.invalid">
+            {{ isSaving ? 'Guardando...' : 'Crear Ticket' }}
+          </button>
+
+          <a routerLink="/" class="btn btn-outline-secondary">
+            Cancelar
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

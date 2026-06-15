@@ -1,0 +1,123 @@
+<div class="container mt-4">
+
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-3">
+    <h2>Tickets</h2>
+    <a class="btn btn-primary" routerLink="/tickets/new"> Nuevo Ticket </a>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="searchText">Buscar</label>
+      <input id="searchText" type="text" class="form-control" placeholder="Buscar por título o descripción" [(ngModel)]="searchText" (ngModelChange)="applyFilters()">
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="statusFilter">Estado</label>
+      <select id="statusFilter" class="form-select" [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+        <option value="">Todos</option>
+        <option value="1">Abierto</option>
+        <option value="2">En progreso</option>
+        <option value="3">Resuelto</option>
+        <option value="4">Cerrado</option>
+      </select>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <label class="form-label" for="priorityFilter">Prioridad</label>
+      <select id="priorityFilter" class="form-select" [(ngModel)]="selectedPriority" (ngModelChange)="applyFilters()">
+        <option value="">Todas</option>
+        <option value="1">Baja</option>
+        <option value="2">Media</option>
+        <option value="3">Alta</option>
+        <option value="4">Crítica</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="col-12 col-md-2">
+    <label for="pageSize" class="form-label">
+      Registros
+    </label>
+
+    <select id="pageSize" class="form-select" [(ngModel)]="pageSize" (ngModelChange)="onPageSizeChange()">
+      <option [ngValue]="5">5</option>
+      <option [ngValue]="10">10</option>
+      <option [ngValue]="20">20</option>
+      <option [ngValue]="50">50</option>
+    </select>
+  </div>
+
+  @if (isLoading) {
+    <div class="alert alert-info">
+      Cargando tickets...
+    </div>
+  }
+  
+  @if (!isLoading && tickets.length === 0) {
+    <div class="alert alert-warning">
+      No se encontraron tickets para los filtros seleccionados.
+    </div>
+  }
+
+  @if (errorMessage) {
+    <div class="alert alert-danger">
+      {{ errorMessage }}
+    </div>
+  }
+  
+  @if (!isLoading && tickets.length > 0) {
+    <p class="text-muted mb-2">
+      Mostrando {{ tickets.length }} registros.
+    </p>
+    <div class="table-responsive">
+
+      <table class="table table-striped mt-3">
+        <thead>
+          <tr>
+            <th>Título</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+            <th>Fecha Creación</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (ticket of tickets; track ticket.id) {
+            <tr>
+              <td>{{ ticket.title }}</td>
+              <td>
+                <span class="badge" [class]="getPriorityBadgeClass(ticket.priority)">{{ getPriorityLabel(ticket.priority) }}</span>     
+              </td>
+              <td>
+                <span class="badge" [class]="getStatusBadgeClass(ticket.status)">{{ getStatusLabel(ticket.status) }} </span>
+              </td>
+              <td>{{ ticket.createdAt | date:'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <a class="btn btn-sm btn-outline-primary" [routerLink]="['/tickets', ticket.id]">
+                  Ver detalle
+                </a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mt-3 mb-5">
+      <button class="btn btn-outline-secondary" (click)="previousPage()" [disabled]="currentPage === 1">
+        Anterior
+      </button>
+
+      <span>
+        Página {{ currentPage }}
+        ({{ tickets.length }} registros)
+      </span>
+
+      <button class="btn btn-outline-secondary" (click)="nextPage()" [disabled]="tickets.length < pageSize">
+        Siguiente
+      </button>
+    </div>
+  }
+
+</div>
